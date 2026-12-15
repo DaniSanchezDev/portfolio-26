@@ -173,8 +173,8 @@ const ChatBot = () => {
         ) : (
           <>
             <span aria-hidden="true">&gt;</span>
-            <span className="sm:hidden">ia</span>
-            <span className="max-sm:hidden">pregúntale a la ia</span>
+            <span className="sm:hidden">pregunta</span>
+            <span className="max-sm:hidden">pregunta sobre mí</span>
             <span aria-hidden="true" className="inline-block h-[0.9em] w-[0.5em] animate-caret bg-current" />
           </>
         )}

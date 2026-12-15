@@ -11,7 +11,7 @@ const Footer = () => {
     <footer className="relative pb-28 pt-16 sm:pb-12">
       <div className="shell flex flex-col gap-6 text-sm text-muted md:flex-row md:items-baseline md:justify-between">
         <p>
-          © {currentYear} Daniel Sánchez Vázquez · Frontend Developer especializado en React
+          © {currentYear} Daniel Sánchez Vázquez · Desarrollador de software · IA y Big Data
         </p>
         <nav aria-label="Redes" className="flex flex-wrap gap-x-6 gap-y-2">
           {links.map((link) => (

@@ -7,10 +7,10 @@
 web
 
 ## Users
-Recruiters and hiring companies looking for a frontend developer (React). They arrive from a CV, LinkedIn or a job application, scan the page quickly (often on mobile), and decide whether to contact Daniel.
+Recruiters and hiring companies looking for a software developer, especially with an AI/Big Data profile. They arrive from a CV, LinkedIn or a job application, scan the page quickly (often on mobile), and decide whether to contact Daniel.
 
 ## Product Purpose
-Personal portfolio of Daniel Sánchez Vázquez, frontend developer (React) with backend knowledge, based in A Coruña, Galicia. Success means a recruiter contacts him (email, form, LinkedIn) or downloads his CV.
+Personal portfolio of Daniel Sánchez Vázquez, software developer (React frontend, Spring Boot/Node.js backend) specializing in AI and Big Data (course in progress), based in A Coruña, Galicia. Success means a recruiter contacts him (email, form, LinkedIn) or downloads his CV.
 
 ## Positioning
 More than 2 years building frontend projects and 1 year working professionally. React-first stack with real backend experience (Spring Boot, Java, Node.js, PostgreSQL, MongoDB). Shipped, deployed projects with live links and public code, including team projects.

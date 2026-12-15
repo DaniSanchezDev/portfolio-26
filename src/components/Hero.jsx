@@ -3,8 +3,8 @@ import { ArrowDownToLine } from "lucide-react";
 const status = [
   { label: "estado", value: "abierto a oportunidades", signal: true },
   { label: "base", value: "a coruña, galicia" },
-  { label: "stack", value: "react · next.js · spring boot" },
-  { label: "formación", value: "ia y big data · en curso" },
+  { label: "especialidad", value: "ia y big data · en curso" },
+  { label: "stack", value: "react · spring boot · node.js" },
   { label: "proyectos", value: "05 publicados" },
 ];
 
@@ -14,7 +14,7 @@ const Hero = () => {
       id="hero"
       className="relative flex min-h-[100svh] flex-col justify-center pb-20 pt-32"
     >
-      <div className="shell grid items-end gap-14 lg:grid-cols-[minmax(0,1fr)_19rem]">
+      <div className="shell grid items-end gap-14 lg:grid-cols-[minmax(0,1fr)_21rem]">
         <div>
           <h1 className="animate-rise text-[2.75rem] leading-[0.95] lowercase sm:text-[4.125rem] lg:text-display">
             daniel
@@ -27,13 +27,14 @@ const Hero = () => {
           </h1>
 
           <p className="mt-8 animate-rise text-lg tracking-[0.06em] text-ink [animation-delay:120ms] sm:text-[1.375rem]">
-            desarrollador frontend · react
+            desarrollador de software · ia y big data
           </p>
 
           <p className="mt-4 max-w-[54ch] animate-rise text-muted [animation-delay:200ms]">
-            Soy desarrollador Frontend con experiencia en React y pasión por crear
-            aplicaciones web limpias, eficientes y bien estructuradas. Me gusta
-            aprender constantemente, mejorar cada día y aportar valor real a los
+            Desarrollo aplicaciones web completas, del frontend en React al
+            backend con Spring Boot y Node.js, y me estoy especializando en
+            Inteligencia Artificial y Big Data. Me gusta aprender
+            constantemente, mejorar cada día y aportar valor real a los
             proyectos en los que participo.
           </p>
 
@@ -54,7 +55,7 @@ const Hero = () => {
 
         <dl
           aria-label="Estado"
-          className="grid animate-rise grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 text-sm [animation-delay:360ms]"
+          className="grid animate-rise grid-cols-[8rem_1fr] gap-x-4 gap-y-3 text-sm [animation-delay:360ms]"
         >
           {status.map((item) => (
             <div key={item.label} className="contents">

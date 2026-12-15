@@ -1,7 +1,11 @@
 const focus = [
   {
-    title: "desarrollador de software",
-    text: "Crear webs responsivas y aplicaciones web con frameworks modernos.",
+    title: "desarrollo de software",
+    text: "Aplicaciones web completas con frameworks modernos: interfaces en React y servicios en Spring Boot y Node.js.",
+  },
+  {
+    title: "ia y big data",
+    text: "Especialización en curso en Inteligencia Artificial y Big Data, orientada a trabajar con datos y modelos.",
   },
   {
     title: "enfoque en el usuario",
@@ -26,21 +30,23 @@ const About = () => {
         <div>
           <h2 className="text-title lowercase">sobre mí</h2>
           <p className="mt-10 max-w-[30ch] text-[1.375rem] leading-snug text-ink">
-            Frontend Developer apasionado por crear experiencias web.
+            Desarrollador de software especializándome en IA y Big Data.
           </p>
           <div className="mt-8 max-w-[65ch] space-y-5">
             <p>
-              Llevo más de 2 años construyendo proyectos frontend y 1 año
-              trabajando profesionalmente en el sector. Me motiva crear
-              interfaces limpias, eficientes y bien estructuradas, cuidando
-              tanto la experiencia de usuario como la calidad del código.
+              Llevo más de 2 años construyendo proyectos de software y 1 año
+              trabajando profesionalmente en el sector, sobre todo en frontend
+              con React y con base de backend en Spring Boot, Node.js,
+              PostgreSQL y MongoDB. Me motiva crear software limpio, eficiente
+              y bien estructurado, cuidando tanto la experiencia de usuario
+              como la calidad del código.
             </p>
             <p className="text-muted">
-              Apasionado del desarrollo Frontend, disfruto creando soluciones
-              modernas y elegantes. Me encanta aprender constantemente, explorar
-              nuevas tecnologías y seguir perfeccionando mi stack principal,
-              especialmente en React, buscando siempre mejorar el rendimiento y
-              la experiencia en cada proyecto.
+              Ahora estoy cursando la especialización en Inteligencia
+              Artificial y Big Data para sumar a mi perfil el trabajo con
+              datos y modelos. Me encanta aprender constantemente, explorar
+              nuevas tecnologías y aplicarlas a proyectos reales, buscando
+              siempre mejorar el rendimiento y la experiencia en cada uno.
             </p>
           </div>
 
