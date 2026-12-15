@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import Lenis from "lenis";
+import { registerLenis } from "../lib/scroll-lock";
 
 export const useLenis = () => {
   const lenisRef = useRef(null);
@@ -16,6 +17,7 @@ export const useLenis = () => {
     });
 
     lenisRef.current = lenis;
+    registerLenis(lenis);
 
     function raf(time) {
       lenis.raf(time);
@@ -25,6 +27,7 @@ export const useLenis = () => {
     requestAnimationFrame(raf);
 
     return () => {
+      registerLenis(null);
       lenis.destroy();
     };
   }, []);

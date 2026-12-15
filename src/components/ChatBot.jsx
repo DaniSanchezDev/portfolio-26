@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw, Send, X } from "lucide-react";
 import { cn } from "../lib/utils";
+import { lockScroll, unlockScroll } from "../lib/scroll-lock";
 
 const MAX_MESSAGE_LENGTH = 300;
 const MAX_HISTORY_SENT = 8;
@@ -88,7 +89,7 @@ const ChatBot = () => {
     // En móvil el chat ocupa toda la pantalla: bloqueamos el scroll de fondo.
     const isMobile = window.matchMedia("(max-width: 639px)").matches;
     if (isMobile) {
-      document.documentElement.style.overflow = "hidden";
+      lockScroll();
     } else {
       // En escritorio enfocamos el input; en móvil no, para no abrir el teclado.
       inputRef.current?.focus();
@@ -96,7 +97,7 @@ const ChatBot = () => {
 
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.documentElement.style.overflow = "";
+      if (isMobile) unlockScroll();
     };
   }, [isOpen]);
 

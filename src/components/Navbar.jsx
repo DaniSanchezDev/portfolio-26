@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { cn } from "../lib/utils";
 import ThemeToggle from "./ThemeToggle";
+import { lockScroll, unlockScroll } from "../lib/scroll-lock";
 
 const navItems = [
   { name: "proyectos", href: "#projects" },
@@ -40,33 +41,35 @@ const Navbar = () => {
   }, []);
 
   useEffect(() => {
-    document.documentElement.style.overflow = isOpen ? "hidden" : "";
     if (!isOpen) return;
+    lockScroll();
     const handleKeyDown = (event) => {
       if (event.key === "Escape") setIsOpen(false);
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => {
       window.removeEventListener("keydown", handleKeyDown);
-      document.documentElement.style.overflow = "";
+      unlockScroll();
     };
   }, [isOpen]);
 
   return (
+    <>
     <header
       className={cn(
-        "fixed inset-x-0 top-0 z-[200] transition-[background-color,padding] duration-300",
-        isScrolled ? "bg-ground/90 py-3 backdrop-blur-[2px]" : "py-6",
+        "fixed inset-x-0 top-0 z-[260] transition-[background-color,padding] duration-300",
+        isScrolled ? "py-3" : "py-6",
+        isScrolled && !isOpen && "bg-ground/90 backdrop-blur-[2px]",
       )}
     >
       <nav className="shell flex items-center justify-between gap-6" aria-label="Principal">
         <a href="#hero" className="flex items-baseline gap-3 text-ink" aria-label="Daniel Sánchez, inicio">
           <span className="text-lg tracking-[0.12em]">ds</span>
           <span aria-hidden="true" className="inline-block h-[0.8em] w-[0.5em] bg-signal" />
-          <span className="hidden text-sm text-muted sm:inline">daniel sánchez</span>
+          <span className="hidden whitespace-nowrap text-sm text-muted lg:inline">daniel sánchez</span>
         </a>
 
-        <div className="hidden items-center gap-8 text-sm md:flex">
+        <div className="hidden items-center gap-6 whitespace-nowrap text-sm md:flex lg:gap-8">
           {navItems.map((item) => {
             const isActive = activeSection === item.href;
             return (
@@ -92,18 +95,21 @@ const Navbar = () => {
         <button
           type="button"
           onClick={() => setIsOpen((prev) => !prev)}
-          className="relative z-[250] min-h-11 px-1 text-sm text-ink md:hidden"
+          className="min-h-11 px-1 text-sm text-ink md:hidden"
           aria-expanded={isOpen}
           aria-controls="mobile-menu"
         >
           {isOpen ? "cerrar" : "menú"}
         </button>
       </nav>
+    </header>
 
+      {/* Fuera del <header>: su backdrop-filter atraparía este position: fixed. */}
       <div
         id="mobile-menu"
+        data-lenis-prevent
         className={cn(
-          "fixed inset-0 z-[210] flex flex-col justify-between bg-ground px-5 pb-10 pt-28 transition-opacity duration-300 md:hidden",
+          "fixed inset-0 z-[250] flex overflow-y-auto overscroll-contain flex-col justify-between bg-ground px-5 pb-10 pt-28 transition-opacity duration-300 md:hidden",
           isOpen ? "opacity-100" : "pointer-events-none invisible opacity-0",
         )}
       >
@@ -113,7 +119,7 @@ const Navbar = () => {
               <a
                 href={item.href}
                 onClick={() => setIsOpen(false)}
-                className="text-title lowercase text-ink"
+                className="text-[2.25rem] lowercase leading-tight text-ink sm:text-title"
               >
                 <span aria-hidden="true" className="mr-3 text-signal">&gt;</span>
                 {item.name}
@@ -121,9 +127,9 @@ const Navbar = () => {
             </li>
           ))}
         </ul>
-        <ThemeToggle className="text-base" />
+        <ThemeToggle className="mt-12 text-base" />
       </div>
-    </header>
+    </>
   );
 };
 
