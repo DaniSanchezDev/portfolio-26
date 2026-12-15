@@ -85,8 +85,8 @@ const Contact = () => {
     <section id="contact" className="relative scroll-mt-20 py-28">
       <div className="shell grid gap-16 lg:grid-cols-2">
         <div>
-          <h2 className="text-title lowercase">contacto</h2>
-          <p className="mt-8 max-w-[44ch] text-muted">
+          <h2 className="text-center text-title lowercase lg:text-left">contacto</h2>
+          <p className="mx-auto mt-8 max-w-[44ch] text-center text-muted lg:mx-0 lg:text-left">
             Estoy abierto a nuevas oportunidades y proyectos interesantes. Si
             quieres saber algo más sobre mí, escríbeme.
           </p>

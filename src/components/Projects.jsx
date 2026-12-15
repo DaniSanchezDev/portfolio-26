@@ -100,7 +100,7 @@ const Projects = () => {
   return (
     <section id="projects" className="relative scroll-mt-20 py-28">
       <div className="shell">
-        <div className="mb-14 flex flex-wrap items-baseline justify-between gap-4">
+        <div className="mb-14 flex flex-col items-center gap-4 text-center lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-between lg:text-left">
           <h2 className="text-title lowercase">proyectos</h2>
           <p className="max-w-[46ch] text-muted">
             Algunos de los proyectos en los que he trabajado, tanto

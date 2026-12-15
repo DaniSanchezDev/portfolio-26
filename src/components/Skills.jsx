@@ -62,10 +62,10 @@ const Skills = () => {
   return (
     <section id="skills" className="relative scroll-mt-20 py-28">
       <div className="shell">
-        <div className="mb-12 flex flex-wrap items-baseline justify-between gap-6">
+        <div className="mb-12 flex flex-col items-center gap-6 lg:flex-row lg:flex-wrap lg:items-baseline lg:justify-between">
           <h2 className="text-title lowercase">habilidades</h2>
 
-          <div role="group" aria-label="Filtrar habilidades" className="flex flex-wrap gap-x-6 gap-y-2">
+          <div role="group" aria-label="Filtrar habilidades" className="flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start">
             {categories.map((category) => {
               const isActive = activeCategory === category.id;
               return (

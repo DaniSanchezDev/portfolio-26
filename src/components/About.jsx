@@ -28,7 +28,7 @@ const About = () => {
     <section id="about" className="relative scroll-mt-20 py-28">
       <div className="shell grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div>
-          <h2 className="text-title lowercase">sobre mí</h2>
+          <h2 className="text-center text-title lowercase lg:text-left">sobre mí</h2>
           <p className="mt-10 max-w-[30ch] text-[1.375rem] leading-snug text-ink">
             Desarrollador de software especializándome en IA y Big Data.
           </p>
