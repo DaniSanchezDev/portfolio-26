@@ -29,10 +29,10 @@ const About = () => {
       <div className="shell grid gap-16 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)]">
         <div>
           <h2 className="text-center text-title lowercase lg:text-left">sobre mí</h2>
-          <p className="mt-10 max-w-[30ch] text-[1.375rem] leading-snug text-ink">
+          <p className="mx-auto mt-10 max-w-[30ch] text-center text-[1.375rem] leading-snug text-ink lg:mx-0 lg:text-left">
             Desarrollador de software especializándome en IA y Big Data.
           </p>
-          <div className="mt-8 max-w-[65ch] space-y-5">
+          <div className="mx-auto mt-8 max-w-[48ch] space-y-5 text-center lg:mx-0 lg:max-w-[65ch] lg:text-left">
             <p>
               Llevo más de 2 años construyendo proyectos de software y 1 año
               trabajando profesionalmente en el sector, sobre todo en frontend
@@ -50,20 +50,20 @@ const About = () => {
             </p>
           </div>
 
-          <dl className="mt-14 space-y-6">
+          <dl className="mt-14 space-y-8 text-center lg:space-y-6 lg:text-left">
             {focus.map((item) => (
-              <div key={item.title} className="grid gap-1 sm:grid-cols-[17rem_minmax(0,1fr)] sm:gap-6">
+              <div key={item.title} className="grid gap-1 lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-6">
                 <dt className="text-signal">
                   <span aria-hidden="true">&gt; </span>
                   {item.title}
                 </dt>
-                <dd className="max-w-[56ch] text-muted">{item.text}</dd>
+                <dd className="mx-auto max-w-[48ch] text-muted lg:mx-0 lg:max-w-[56ch]">{item.text}</dd>
               </div>
             ))}
           </dl>
         </div>
 
-        <dl className="space-y-6 self-end text-sm lg:pb-2">
+        <dl className="space-y-6 self-end text-center text-sm lg:pb-2 lg:text-left">
           {record.map((item) => (
             <div key={item.label}>
               <dt className="text-muted">{item.label}</dt>
