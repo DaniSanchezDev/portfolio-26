@@ -157,28 +157,21 @@ const Projects = () => {
                   </button>
 
                   {/* Móvil y tablet: cada proyecto completo, en orden. */}
-                  <article className="grid gap-5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)] sm:gap-8 md:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:hidden">
-                    <div className="sm:col-start-2">
-                      <p className="text-sm text-muted tabular-nums">
-                        #{String(index + 1).padStart(2, "0")}
-                        {project.credit && ` · ${project.credit}`}
-                      </p>
-                      <h3 className="mt-1 text-[2.0625rem] lowercase leading-tight">
-                        {project.name}
-                      </h3>
-                    </div>
-                    <ProjectImage
-                      project={project}
-                      className="max-w-[26rem] sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:max-w-none"
-                    />
-                    <div className="sm:col-start-2">
-                      <p className="text-sm text-muted">
-                        {project.tags.join(" · ").toLowerCase()}
-                      </p>
-                      <p className="mt-3 max-w-[65ch]">{project.description}</p>
-                      <div className="mt-5">
-                        <ProjectLinks project={project} />
-                      </div>
+                  <article className="lg:hidden">
+                    <p className="text-sm text-muted tabular-nums">
+                      #{String(index + 1).padStart(2, "0")}
+                      {project.credit && ` · ${project.credit}`}
+                    </p>
+                    <h3 className="mt-1 text-[2.0625rem] lowercase leading-tight">
+                      {project.name}
+                    </h3>
+                    <ProjectImage project={project} className="mt-5 max-w-[18rem] sm:max-w-[20rem]" />
+                    <p className="mt-5 text-sm text-muted">
+                      {project.tags.join(" · ").toLowerCase()}
+                    </p>
+                    <p className="mt-3 max-w-[65ch]">{project.description}</p>
+                    <div className="mt-5">
+                      <ProjectLinks project={project} />
                     </div>
                   </article>
                 </li>
