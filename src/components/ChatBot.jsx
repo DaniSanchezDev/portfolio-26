@@ -67,6 +67,8 @@ const renderMessageContent = (text) =>
 
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
+  // El botón aparece al hacer scroll, para no tapar la portada.
+  const [hasScrolled, setHasScrolled] = useState(false);
   const [messages, setMessages] = useState([WELCOME_MESSAGE]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -100,6 +102,15 @@ const ChatBot = () => {
       if (isMobile) unlockScroll();
     };
   }, [isOpen]);
+
+  useEffect(() => {
+    const handleScroll = () => setHasScrolled(window.scrollY > 120);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const showLauncher = hasScrolled || isOpen;
 
   const requestReply = async (history) => {
     setIsLoading(true);
@@ -161,6 +172,10 @@ const ChatBot = () => {
         className={cn(
           "fixed z-[230] bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 sm:bottom-6 sm:right-6",
           "control control-signal min-h-12 bg-ground text-sm",
+          "transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
+          showLauncher
+            ? "visible translate-y-0 opacity-100"
+            : "invisible translate-y-3 opacity-0",
           isOpen && "max-sm:hidden",
         )}
         aria-label={isOpen ? "Cerrar chat" : "Abrir chat con el asistente"}
