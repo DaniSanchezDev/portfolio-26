@@ -1,8 +1,10 @@
-import { ArrowRight, ExternalLink, Github } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight, Github } from "lucide-react";
+import { cn } from "../lib/utils";
 
 const projects = [
   {
-    id: 5,
+    id: "trainly",
     name: "Trainly",
     description:
       "Trainly es una web app para el seguimiento de entrenamientos de gimnasio: permite crear rutinas, registrar series, buscar ejercicios, visualizar progreso con gráficos y funciona como PWA. Desarrollada con Next.js, Tailwind CSS, Supabase y Recharts.",
@@ -12,18 +14,20 @@ const projects = [
     github: "https://github.com/DaniSanchezDev/Trainly",
   },
   {
-    id: 1,
+    id: "hebi",
     name: "Hebi Academy",
     description:
       "Plataforma educativa moderna desarrollada con Next.js 15 y Tailwind CSS. Sistema de cursos integrado con Stripe para pagos y Prisma como ORM para gestión de datos. Ofrece una experiencia de usuario intuitiva y segura para estudiantes y educadores.",
     image: "/projects/Miniatura Hebi-Academy.png",
+    imagePosition: "object-top",
     tags: ["Next 15", "Tailwind", "Stripe", "Prisma"],
     url: "https://hebi-academy.vercel.app/courses",
     github: "https://github.com/DaniSanchezDev/Hebi-Academy",
   },
   {
-    id: 2,
+    id: "ecovibe",
     name: "EcoVibe",
+    credit: "con Eloy Lozano",
     description:
       "Eco Vibe es una web desarrollada junto a Eloy Lozano con un enfoque en la concienciación del medio ambiente, mostrando información sobre reutilización de materiales y cuidado del medio ambiente mediante un diseño limpio y estructurado. Este trabajo refuerza nuestra colaboración en la planificación.",
     image: "/projects/EcoVibe.webp",
@@ -32,8 +36,9 @@ const projects = [
     github: "https://github.com/DaniSanchezDev/eco-vibe",
   },
   {
-    id: 3,
+    id: "pawtopia",
     name: "Pawtopia",
+    credit: "en equipo de cuatro",
     description:
       "Pawtopia es un proyecto web desarrollado junto a tres compañeros enfocado en la adopción responsable y el bienestar animal. La plataforma combina diseño y contenido con propósito social, permitiéndonos trabajar en equipo en la planificación, estructura y desarrollo del sitio.",
     image: "/projects/Pawtopia.webp",
@@ -42,10 +47,10 @@ const projects = [
     github: "https://github.com/DaniSanchezDev/PawTopia",
   },
   {
-    id: 4,
+    id: "appfluence",
     name: "Appfluence",
     description:
-      "Proyecto de página web de podcast desarrollada con HTML, CSS y JavaScript, centrada en ofrecer una experiencia de usuario sencilla y moderna para la reproducción y visualización de contenido. Incluye integración de API de spotify para reproductor, diseño responsive y funcionalidades básicas",
+      "Proyecto de página web de podcast desarrollada con HTML, CSS y JavaScript, centrada en ofrecer una experiencia de usuario sencilla y moderna para la reproducción y visualización de contenido. Incluye integración de API de Spotify para reproductor, diseño responsive y funcionalidades básicas.",
     image: "/projects/Appfluence.webp",
     tags: ["HTML", "CSS", "JavaScript", "Flexbox"],
     url: "https://danisanchezdev.github.io/P5_Podcast/html/index.html",
@@ -53,92 +58,158 @@ const projects = [
   },
 ];
 
+const ProjectLinks = ({ project }) => (
+  <div className="flex flex-wrap gap-3">
+    <a
+      href={project.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="control control-signal text-sm"
+    >
+      ver proyecto <ArrowUpRight aria-hidden="true" size={16} />
+    </a>
+    <a
+      href={project.github}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="control text-sm"
+    >
+      <Github aria-hidden="true" size={16} /> código
+    </a>
+  </div>
+);
+
+const ProjectImage = ({ project, className }) => (
+  <img
+    src={project.image}
+    alt={`Captura de ${project.name}`}
+    loading="lazy"
+    decoding="async"
+    className={cn(
+      "aspect-[16/10] w-full object-cover",
+      project.imagePosition || "object-center",
+      className,
+    )}
+  />
+);
+
 const Projects = () => {
+  const [activeId, setActiveId] = useState(projects[0].id);
+  const active = projects.find((project) => project.id === activeId);
+
   return (
-    <section id="projects" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-6xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          Mis <span className="text-primary">Proyectos</span>
-        </h2>
-        <p className="text-muted-foreground text-center mb-12 max-w-2xl mx-auto">
-          Aquí podrás encontrar algunos de los proyectos en los que he
-          trabajado, tanto individualmente como en equipo.
-        </p>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {projects.map((project) => (
-            <div
-              key={project.id}
-              className="group rounded-2xl border border-border/70 bg-background/40 backdrop-blur-sm p-6 shadow-sm transition-all duration-300 hover:border-primary/30 hover:bg-background/60 hover:shadow-lg"
-            >
-              <div className="aspect-2/1 overflow-hidden rounded-lg">
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full h-full"
-                >
-                  <img
-                    src={project.image}
-                    alt={project.name}
-                    className={`w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 ${
-                      project.id === 1 ? "object-[center_0%]" : "object-center"
-                    }`}
-                  />
-                </a>
-              </div>
+    <section id="projects" className="relative scroll-mt-20 py-28">
+      <div className="shell">
+        <div className="mb-14 flex flex-wrap items-baseline justify-between gap-4">
+          <h2 className="text-title lowercase">proyectos</h2>
+          <p className="max-w-[46ch] text-muted">
+            Algunos de los proyectos en los que he trabajado, tanto
+            individualmente como en equipo.
+          </p>
+        </div>
 
-              <div className="px-6 pt-6 pb-6 flex flex-col">
-                <div className="flex flex-wrap gap-2 justify-center mb-4">
-                  {project.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className="px-3 py-1 rounded-full bg-primary/10 text-primary text-xs font-medium"
-                    >
-                      {tag}
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,30rem)]">
+          <ol className="space-y-10 lg:space-y-1">
+            {projects.map((project, index) => {
+              const isActive = project.id === activeId;
+              return (
+                <li key={project.id}>
+                  {/* Escritorio: la fila se trae al frente y la vista previa la muestra. */}
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActiveId(project.id)}
+                    onFocus={() => setActiveId(project.id)}
+                    onClick={() => setActiveId(project.id)}
+                    aria-pressed={isActive}
+                    className={cn(
+                      "hidden w-full py-4 text-left transition-[color,letter-spacing] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] lg:block",
+                      isActive ? "text-ink" : "text-muted hover:text-ink",
+                    )}
+                  >
+                    <span className="flex items-baseline gap-5">
+                      <span
+                        aria-hidden="true"
+                        className={cn("text-signal", !isActive && "invisible")}
+                      >
+                        &gt;
+                      </span>
+                      <span className="text-sm tabular-nums">
+                        #{String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span
+                        className={cn(
+                          "text-[2.0625rem] lowercase leading-none transition-[letter-spacing] duration-300",
+                          isActive ? "tracking-[0.06em]" : "tracking-normal",
+                        )}
+                      >
+                        {project.name}
+                      </span>
                     </span>
-                  ))}
-                </div>
+                    <span
+                      className={cn(
+                        "mt-2 block pl-[4.6rem] text-sm",
+                        isActive ? "text-signal" : "text-muted",
+                      )}
+                    >
+                      {project.tags.join(" · ").toLowerCase()}
+                      {project.credit && ` · ${project.credit}`}
+                    </span>
+                  </button>
 
-                <h3 className="font-semibold text-lg mb-3 text-center">
-                  {project.name}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed mb-6 text-justify">
-                  {project.description}
-                </p>
-                <div className="flex justify-center items-center gap-6 pt-4 border-t border-border/30">
-                  <a
-                    href={project.url}
-                    className="text-foreground/70 hover:text-primary transition-colors duration-300 p-2 rounded-lg hover:bg-primary/10"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Ver proyecto"
-                  >
-                    <ExternalLink size={20} />
-                  </a>
-                  <a
-                    href={project.github}
-                    className="text-foreground/70 hover:text-primary transition-colors duration-300 p-2 rounded-lg hover:bg-primary/10"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Ver código"
-                  >
-                    <Github size={20} />
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-        <div className="text-center mt-12">
-          <a
-            href="https://github.com/DaniSanchezDev"
-            className="button w-fit flex items-center mx-auto gap-2 pointer-events-auto"
-            target="_blank"
-            rel="noopener noreferrer"
+                  {/* Móvil y tablet: cada proyecto completo, en orden. */}
+                  <article className="lg:hidden">
+                    <p className="text-sm text-muted tabular-nums">
+                      #{String(index + 1).padStart(2, "0")}
+                      {project.credit && ` · ${project.credit}`}
+                    </p>
+                    <h3 className="mt-1 text-[2.0625rem] lowercase leading-tight">
+                      {project.name}
+                    </h3>
+                    <ProjectImage project={project} className="mt-5" />
+                    <p className="mt-5 text-sm text-muted">
+                      {project.tags.join(" · ").toLowerCase()}
+                    </p>
+                    <p className="mt-3 max-w-[65ch]">{project.description}</p>
+                    <div className="mt-5">
+                      <ProjectLinks project={project} />
+                    </div>
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+
+          <aside
+            aria-live="polite"
+            className="sticky top-28 hidden self-start lg:block"
           >
-            Visita mi Github <ArrowRight size={16} />
-          </a>
+            <a
+              href={active.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Abrir ${active.name}`}
+              className="block"
+            >
+              <ProjectImage key={active.id} project={active} className="animate-rise" />
+            </a>
+            <p key={`${active.id}-text`} className="mt-6 animate-rise text-ink">
+              {active.description}
+            </p>
+            <div className="mt-6">
+              <ProjectLinks project={active} />
+            </div>
+          </aside>
         </div>
+
+        <a
+          href="https://github.com/DaniSanchezDev"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-16 inline-flex items-center gap-3 text-muted transition-colors hover:text-ink"
+        >
+          <span aria-hidden="true" className="text-signal">&gt;</span>
+          más en github.com/DaniSanchezDev
+        </a>
       </div>
     </section>
   );

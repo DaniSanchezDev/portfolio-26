@@ -1,53 +1,79 @@
-import React from "react";
+import { ArrowDownToLine } from "lucide-react";
+
+const status = [
+  { label: "estado", value: "abierto a oportunidades", signal: true },
+  { label: "base", value: "a coruña, galicia" },
+  { label: "stack", value: "react · next.js · spring boot" },
+  { label: "formación", value: "ia y big data · en curso" },
+  { label: "proyectos", value: "05 publicados" },
+];
 
 const Hero = () => {
   return (
     <section
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center px-4"
+      className="relative flex min-h-[100svh] flex-col justify-center pb-20 pt-32"
     >
-      <div className="container max-w-4xl mx-auto text-center z-10">
-        <div className=" space-y-6">
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-            <span className="opacity-0 animate-fade-in"> ¡Hola! Soy</span>
-            <span className=" text-primary opacity-0 animate-fade-in-delay-1">
-              {" "}
-              Daniel
-            </span>
-            <span className=" text-gradient ml-2 opacity-0 animate-fade-in-delay-2">
-              {" "}
-              Sánchez
-            </span>
+      <div className="shell grid items-end gap-14 lg:grid-cols-[minmax(0,1fr)_19rem]">
+        <div>
+          <h1 className="animate-rise text-[2.75rem] leading-[0.95] lowercase sm:text-[4.125rem] lg:text-display">
+            daniel
+            <br />
+            sánchez
+            <span
+              aria-hidden="true"
+              className="ml-[0.08em] inline-block h-[0.72em] w-[0.42em] animate-caret bg-signal align-baseline"
+            />
           </h1>
 
-          <p className="text-lg md:text-xl  max-2-2xl mx-auto opacity-0 animate-fade-in-delay-3">
-            Soy desarrollador Frontend con experiencia en React y pasión por
-            crear aplicaciones web limpias, eficientes y bien estructuradas. Me
-            gusta aprender constantemente, mejorar cada día y aportar valor real
-            a los proyectos en los que participo.
+          <p className="mt-8 animate-rise text-lg tracking-[0.06em] text-ink [animation-delay:120ms] sm:text-[1.375rem]">
+            desarrollador frontend · react
           </p>
 
-          <div className=" pt-4 opacity-0 animate-fade-in-delay-4">
-            <a href="#projects" className="button">
-              Ver Proyectos
+          <p className="mt-4 max-w-[54ch] animate-rise text-muted [animation-delay:200ms]">
+            Soy desarrollador Frontend con experiencia en React y pasión por crear
+            aplicaciones web limpias, eficientes y bien estructuradas. Me gusta
+            aprender constantemente, mejorar cada día y aportar valor real a los
+            proyectos en los que participo.
+          </p>
+
+          <div className="mt-10 flex animate-rise flex-wrap items-center gap-4 [animation-delay:280ms]">
+            <a href="#contact" className="control control-signal">
+              <span aria-hidden="true">&gt;</span> contactar
+            </a>
+            <a
+              href="/CV-Daniel-Sanchez.pdf"
+              download="CV-Daniel-Sanchez.pdf"
+              className="control border-transparent px-1 hover:border-transparent"
+            >
+              descargar cv
+              <ArrowDownToLine aria-hidden="true" size={16} className="text-signal" />
             </a>
           </div>
         </div>
 
-        <a
-          href="#projects"
-          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-3 group"
-          aria-label="Ir a proyectos"
+        <dl
+          aria-label="Estado"
+          className="grid animate-rise grid-cols-[6.5rem_1fr] gap-x-4 gap-y-3 text-sm [animation-delay:360ms]"
         >
-          <div className="flex flex-col items-center gap-1">
-            <div className="w-px h-10 bg-linear-to-b from-muted-foreground/80 to-transparent rounded-full" />
-            <div className="w-1.5 h-1.5 rounded-full bg-primary animate-scroll-hint" />
-          </div>
-          <span className="text-xs text-muted-foreground tracking-widest uppercase group-hover:text-primary transition-colors duration-300">
-            Sigue bajando
-          </span>
-        </a>
+          {status.map((item) => (
+            <div key={item.label} className="contents">
+              <dt className="text-muted">{item.label}</dt>
+              <dd className={item.signal ? "text-signal" : "text-ink"}>
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
+
+      <a
+        href="#projects"
+        className="shell mt-16 flex items-center gap-3 text-sm text-muted transition-colors hover:text-ink lg:absolute lg:inset-x-0 lg:bottom-8 lg:mt-0"
+      >
+        <span aria-hidden="true" className="text-signal">&gt;</span>
+        ver proyectos
+      </a>
     </section>
   );
 };

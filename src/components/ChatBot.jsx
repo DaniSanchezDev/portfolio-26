@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, RotateCcw, Send, Sparkles, X } from "lucide-react";
+import { RotateCcw, Send, X } from "lucide-react";
 import { cn } from "../lib/utils";
 
 const MAX_MESSAGE_LENGTH = 300;
@@ -8,6 +8,7 @@ const MAX_HISTORY_SENT = 8;
 const WELCOME_MESSAGE = {
   id: "welcome",
   role: "assistant",
+  createdAt: Date.now(),
   content:
     "¡Hola! Soy el asistente de Daniel. Puedo contarte sobre su experiencia, proyectos y habilidades. ¿Qué te gustaría saber?",
 };
@@ -25,7 +26,15 @@ const createMessage = (role, content) => ({
   id: `msg-${++nextMessageId}`,
   role,
   content,
+  createdAt: Date.now(),
 });
+
+const formatTime = (timestamp) =>
+  new Date(timestamp).toLocaleTimeString("es-ES", {
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  });
 
 // Convierte URLs y emails en enlaces y quita el Markdown básico que a veces
 // devuelve el modelo aunque se le pida texto plano.
@@ -46,7 +55,7 @@ const renderMessageContent = (text) =>
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="underline underline-offset-2 break-all hover:opacity-80"
+            className="break-all text-signal underline decoration-1 underline-offset-2 hover:decoration-2"
           >
             {cleanPart}
           </a>
@@ -149,18 +158,26 @@ const ChatBot = () => {
         type="button"
         onClick={() => setIsOpen((prev) => !prev)}
         className={cn(
-          "fixed z-[230] bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 sm:right-6 sm:bottom-6",
-          "flex items-center justify-center h-14 w-14 rounded-full",
-          "bg-primary text-primary-foreground shadow-lg shadow-primary/30",
-          "hover:scale-105 hover:shadow-xl transition-all duration-300",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "fixed z-[230] bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-5 sm:bottom-6 sm:right-6",
+          "control control-signal min-h-12 bg-ground text-sm",
           isOpen && "max-sm:hidden",
         )}
         aria-label={isOpen ? "Cerrar chat" : "Abrir chat con el asistente"}
         aria-expanded={isOpen}
         aria-controls="chatbot-panel"
       >
-        {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
+        {isOpen ? (
+          <>
+            <X aria-hidden="true" size={16} /> cerrar
+          </>
+        ) : (
+          <>
+            <span aria-hidden="true">&gt;</span>
+            <span className="sm:hidden">ia</span>
+            <span className="max-sm:hidden">pregúntale a la ia</span>
+            <span aria-hidden="true" className="inline-block h-[0.9em] w-[0.5em] animate-caret bg-current" />
+          </>
+        )}
       </button>
 
       {isOpen && (
@@ -170,29 +187,29 @@ const ChatBot = () => {
           aria-label="Asistente de Daniel"
           data-lenis-prevent
           className={cn(
-            "fixed z-[230] flex flex-col overflow-hidden bg-card text-foreground",
-            "animate-fade-in",
+            "fixed z-[230] flex flex-col overflow-hidden bg-ground text-ink",
+            "animate-rise",
             // Móvil: pantalla completa, respetando notch y barra inferior.
             "inset-0 h-dvh pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]",
             // Tablet y escritorio: ventana flotante.
-            "sm:inset-auto sm:bottom-24 sm:right-6 sm:w-[380px] sm:h-[min(600px,calc(100dvh-11rem))] sm:p-0",
-            "sm:rounded-2xl sm:border sm:border-border sm:shadow-2xl",
+            "sm:inset-auto sm:bottom-24 sm:right-6 sm:h-[min(620px,calc(100dvh-11rem))] sm:w-[420px] sm:border sm:border-faint",
+            "sm:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.6)]",
           )}
         >
-          <header className="flex items-center gap-3 px-4 py-3 border-b border-border">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
-              <Sparkles size={20} />
-            </div>
+          <header className="flex items-start gap-3 px-5 pb-4 pt-5">
             <div className="min-w-0 flex-1">
-              <h3 className="font-semibold leading-tight">Asistente de Daniel</h3>
-              <p className="text-xs text-muted-foreground truncate">
-                Pregunta sobre su experiencia y proyectos
+              <h3 className="leading-tight">
+                asistente de daniel
+                <span aria-hidden="true" className="ml-1 inline-block h-[0.8em] w-[0.45em] bg-signal" />
+              </h3>
+              <p className="mt-1 text-xs text-muted">
+                pregunta sobre su experiencia y proyectos
               </p>
             </div>
             <button
               type="button"
               onClick={() => setIsOpen(false)}
-              className="p-2 -mr-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-foreground/5 transition-colors"
+              className="-mr-2 -mt-1 p-2 text-muted transition-colors hover:text-ink"
               aria-label="Cerrar chat"
             >
               <X size={20} />
@@ -200,41 +217,48 @@ const ChatBot = () => {
           </header>
 
           <div
-            className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 space-y-3"
+            className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-4 text-sm"
             aria-live="polite"
           >
-            {messages.map((message) => (
-              <div
-                key={message.id}
-                className={cn(
-                  "flex",
-                  message.role === "user" ? "justify-end" : "justify-start",
-                )}
-              >
-                <div
-                  className={cn(
-                    "max-w-[85%] px-4 py-2.5 rounded-2xl text-sm leading-relaxed whitespace-pre-wrap break-words",
-                    message.role === "user"
-                      ? "bg-primary text-primary-foreground rounded-br-md"
-                      : "bg-foreground/[0.06] text-foreground rounded-bl-md",
-                  )}
-                >
-                  {message.role === "assistant"
-                    ? renderMessageContent(message.content)
-                    : message.content}
+            {messages.map((message) => {
+              const isUser = message.role === "user";
+              return (
+                <div key={message.id}>
+                  <p className="text-xs text-muted tabular-nums">
+                    {formatTime(message.createdAt)}{" "}
+                    <span className={isUser ? "text-muted" : "text-signal"}>
+                      {isUser ? "tú" : "asistente"}
+                    </span>
+                  </p>
+                  <p
+                    className={cn(
+                      "mt-1 whitespace-pre-wrap break-words leading-relaxed",
+                      isUser ? "text-muted" : "text-ink",
+                    )}
+                  >
+                    {isUser ? (
+                      <>
+                        <span aria-hidden="true">&gt; </span>
+                        {message.content}
+                      </>
+                    ) : (
+                      renderMessageContent(message.content)
+                    )}
+                  </p>
                 </div>
-              </div>
-            ))}
+              );
+            })}
 
             {showSuggestions && (
-              <div className="flex flex-wrap gap-2 pt-1">
+              <div className="flex flex-col items-start gap-1">
                 {SUGGESTIONS.map((suggestion) => (
                   <button
                     key={suggestion}
                     type="button"
                     onClick={() => sendMessage(suggestion)}
-                    className="px-3 py-1.5 text-xs rounded-full border border-primary/40 text-primary hover:bg-primary/10 transition-colors"
+                    className="min-h-9 text-left text-signal transition-[letter-spacing] duration-300 hover:tracking-[0.04em]"
                   >
+                    <span aria-hidden="true">&gt; </span>
                     {suggestion}
                   </button>
                 ))}
@@ -242,30 +266,24 @@ const ChatBot = () => {
             )}
 
             {isLoading && (
-              <div className="flex justify-start" aria-label="El asistente está escribiendo">
-                <div className="flex gap-1.5 px-4 py-3.5 rounded-2xl rounded-bl-md bg-foreground/[0.06]">
-                  {[0, 150, 300].map((delay) => (
-                    <span
-                      key={delay}
-                      className="h-2 w-2 rounded-full bg-muted-foreground animate-bounce"
-                      style={{ animationDelay: `${delay}ms` }}
-                    />
-                  ))}
-                </div>
-              </div>
+              <p className="text-muted" aria-label="El asistente está escribiendo">
+                procesando
+                <span aria-hidden="true" className="ml-1 inline-block h-[0.9em] w-[0.5em] animate-caret bg-signal align-[-0.1em]" />
+              </p>
             )}
 
             {error && (
-              <div className="flex flex-col items-start gap-2">
-                <div className="max-w-[85%] px-4 py-2.5 rounded-2xl rounded-bl-md text-sm bg-red-500/10 text-red-600 dark:text-red-400 border border-red-500/20">
+              <div className="space-y-2">
+                <p className="text-alert">
+                  <span aria-hidden="true">! </span>
                   {error}
-                </div>
+                </p>
                 <button
                   type="button"
                   onClick={() => requestReply(messages)}
-                  className="flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                  className="flex min-h-9 items-center gap-2 text-muted transition-colors hover:text-ink"
                 >
-                  <RotateCcw size={14} /> Reintentar
+                  <RotateCcw aria-hidden="true" size={14} /> reintentar
                 </button>
               </div>
             )}
@@ -273,34 +291,34 @@ const ChatBot = () => {
             <div ref={messagesEndRef} />
           </div>
 
-          <form
-            onSubmit={handleSubmit}
-            className="border-t border-border p-3"
-          >
-            <div className="flex items-center gap-2">
+          <form onSubmit={handleSubmit} className="p-4">
+            <div className="flex items-stretch border border-faint focus-within:border-signal">
+              <label htmlFor="chatbot-input" className="sr-only">
+                Mensaje para el asistente
+              </label>
               <input
+                id="chatbot-input"
                 ref={inputRef}
                 type="text"
                 value={input}
                 onChange={(event) => setInput(event.target.value)}
-                placeholder="Escribe tu pregunta..."
+                placeholder="escribe tu pregunta"
                 maxLength={MAX_MESSAGE_LENGTH}
                 enterKeyHint="send"
-                aria-label="Mensaje para el asistente"
                 // 16px en móvil evita que iOS haga zoom al enfocar el input.
-                className="min-w-0 flex-1 h-11 px-4 rounded-full bg-background border border-border text-base sm:text-sm placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/60"
+                className="h-12 min-w-0 flex-1 bg-transparent px-4 text-base text-ink placeholder:text-muted focus:outline-none sm:text-sm"
               />
               <button
                 type="submit"
                 disabled={isLoading || !input.trim()}
-                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground transition-opacity disabled:opacity-40"
+                className="flex w-12 shrink-0 items-center justify-center text-signal transition-opacity disabled:opacity-35"
                 aria-label="Enviar mensaje"
               >
-                <Send size={18} />
+                <Send aria-hidden="true" size={18} />
               </button>
             </div>
             {input.length > MAX_MESSAGE_LENGTH * 0.8 && (
-              <p className="mt-1.5 px-4 text-xs text-muted-foreground">
+              <p className="mt-1.5 text-xs text-muted tabular-nums">
                 {input.length}/{MAX_MESSAGE_LENGTH}
               </p>
             )}

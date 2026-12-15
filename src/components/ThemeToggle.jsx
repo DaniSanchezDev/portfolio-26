@@ -1,48 +1,48 @@
 import { useEffect, useState } from "react";
 import { cn } from "../lib/utils";
-import { Moon, Sun } from "lucide-react";
 
-const ThemeToggle = () => {
-  const [isDarkMode, setIsDarkMode] = useState(() => {
-    const storedTheme = localStorage.getItem("theme");
-    return storedTheme !== "light";
-  });
+// El tema inicial lo aplica public/theme-init.js antes de pintar,
+// así que aquí solo leemos la clase que ya tiene <html>.
+const ThemeToggle = ({ className }) => {
+  const [isDarkMode, setIsDarkMode] = useState(() =>
+    document.documentElement.classList.contains("dark"),
+  );
 
+  // Hay dos interruptores (escritorio y menú móvil): ambos siguen a <html>.
   useEffect(() => {
-    if (isDarkMode) {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, [isDarkMode]);
+    const root = document.documentElement;
+    const observer = new MutationObserver(() =>
+      setIsDarkMode(root.classList.contains("dark")),
+    );
+    observer.observe(root, { attributes: true, attributeFilter: ["class"] });
+    return () => observer.disconnect();
+  }, []);
 
   const toggleTheme = () => {
-    if (isDarkMode) {
-      document.documentElement.classList.remove("dark");
-      localStorage.setItem("theme", "light");
-      setIsDarkMode(false);
-    } else {
-      document.documentElement.classList.add("dark");
-      localStorage.setItem("theme", "dark");
-      setIsDarkMode(true);
-    }
+    const next = !isDarkMode;
+    document.documentElement.classList.toggle("dark", next);
+    localStorage.setItem("theme", next ? "dark" : "light");
+    setIsDarkMode(next);
   };
 
   return (
     <button
+      type="button"
       onClick={toggleTheme}
+      aria-label={isDarkMode ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
       className={cn(
-        "fixed max-sm:hidden top-5 right-5 z-220 p-3 rounded-full",
-        "bg-card border border-border shadow-lg",
-        "hover:shadow-xl hover:scale-110 transition-all duration-300",
-        "backdrop-blur-sm bg-opacity-80",
+        "group inline-flex items-center gap-2 text-muted transition-colors hover:text-ink",
+        className,
       )}
     >
-      {isDarkMode ? (
-        <Sun className="h-6 w-6 text-yellow-300" />
-      ) : (
-        <Moon className=" h-6 w-6 text-blue-900" />
-      )}
+      <span
+        aria-hidden="true"
+        className={cn(
+          "inline-block h-3 w-3 border border-current",
+          isDarkMode ? "bg-transparent" : "bg-current",
+        )}
+      />
+      {isDarkMode ? "oscuro" : "claro"}
     </button>
   );
 };

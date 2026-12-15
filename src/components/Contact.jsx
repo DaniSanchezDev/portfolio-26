@@ -1,20 +1,37 @@
-import { Github, Linkedin, Mail, MapPin, Phone, Send } from "lucide-react";
-import React, { useState, useRef } from "react";
-import { useToast } from "../hooks/use-toast";
+import { useRef, useState } from "react";
+import { Github, Linkedin } from "lucide-react";
 import emailjs from "@emailjs/browser";
+import { useToast } from "../hooks/use-toast";
 
 const SEND_COOLDOWN_MS = 60 * 1000;
+
+const channels = [
+  {
+    label: "email",
+    value: "danielsanchezvazquez5@gmail.com",
+    href: "mailto:danielsanchezvazquez5@gmail.com",
+  },
+  { label: "teléfono", value: "+34 682 084 358", href: "tel:+34682084358" },
+  { label: "ubicación", value: "A Coruña, Galicia" },
+];
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/dani-sanchez-dev/", icon: Linkedin },
+  { label: "GitHub", href: "https://github.com/DaniSanchezDev", icon: Github },
+];
+
+const fieldClass =
+  "w-full border border-faint bg-transparent px-4 py-3 text-ink placeholder:text-muted transition-colors hover:border-muted focus:border-signal focus:outline-none";
 
 const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const formRef = useRef();
+  const lastSentAtRef = useRef(0);
 
   const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
   const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
   const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
-
-  const lastSentAtRef = useRef(0);
 
   const handleSubmit = (e) => {
     e.preventDefault();
@@ -63,172 +80,114 @@ const Contact = () => {
         setIsSubmitting(false);
       });
   };
+
   return (
-    <section className="py-24 px-4 relative bg-secondary/30" id="contact">
-      <div className=" container mx-auto max-w-5xl">
-        <h2 className="text-3xl md:text-4xl font-bold mb-4 text-center">
-          {" "}
-          Contacta <span className="text-primary">conmigo</span>{" "}
-        </h2>
+    <section id="contact" className="relative scroll-mt-20 py-28">
+      <div className="shell grid gap-16 lg:grid-cols-2">
+        <div>
+          <h2 className="text-title lowercase">contacto</h2>
+          <p className="mt-8 max-w-[44ch] text-muted">
+            Estoy abierto a nuevas oportunidades y proyectos interesantes. Si
+            quieres saber algo más sobre mí, escríbeme.
+          </p>
 
-        <p className="text-center text-muted-foreground mb-12 max-w-2xl mx-auto">
-          Estoy abierto a nuevas oportunidades y proyectos interesantes. Si
-          tienes interés o curiosidad de saber algo sobre mí, estoy abierto a
-          nuevas oportunidades
-        </p>
+          <dl className="mt-12 space-y-5">
+            {channels.map((channel) => (
+              <div key={channel.label} className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-4">
+                <dt className="text-muted">{channel.label}</dt>
+                <dd className="min-w-0 break-words">
+                  {channel.href ? (
+                    <a href={channel.href} className="text-ink underline decoration-faint hover:decoration-signal">
+                      {channel.value}
+                    </a>
+                  ) : (
+                    channel.value
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
 
-        <div className=" grid grid-cols-1 md:grid-cols-2 gap-12">
-          <div className="rounded-2xl border border-border/70 bg-background/40 backdrop-blur-sm p-8 shadow-sm transition-all duration-300 hover:border-primary/30 hover:bg-background/60 hover:shadow-lg">
-            <h3 className="text-2xl font-semibold mb-8">
-              Información de contacto
-            </h3>
-            <div className="space-y-6">
-              <div className="flex items-center space-x-4 p-2 sm:p-4 rounded-lg bg-background/30 hover:bg-background/50 transition-colors duration-300">
-                <div className="p-3 rounded-full bg-primary/10 shrink-0">
-                  <Mail className="h-6 w-6 text-primary" />
-                </div>
-                <div className="min-w-0">
-                  <h4 className="font-semibold text-sm text-muted-foreground">
-                    Email
-                  </h4>
-                  <a
-                    href="mailto:danielsanchezvazquez5@gmail.com"
-                    className="text-foreground hover:text-primary transition-colors font-medium break-all"
-                  >
-                    danielsanchezvazquez5@gmail.com
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center space-x-4 p-2 sm:p-4 rounded-lg bg-background/30 hover:bg-background/50 transition-colors duration-300">
-                <div className="p-3 rounded-full bg-primary/10 shrink-0">
-                  <Phone className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-sm text-muted-foreground">
-                    Teléfono
-                  </h4>
-                  <a
-                    href="tel:+34682084358"
-                    className="text-foreground hover:text-primary transition-colors font-medium"
-                  >
-                    +34 682 084 358
-                  </a>
-                </div>
-              </div>
-              <div className="flex items-center space-x-4 p-2 sm:p-4 rounded-lg bg-background/30 hover:bg-background/50 transition-colors duration-300">
-                <div className="p-3 rounded-full bg-primary/10 shrink-0">
-                  <MapPin className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-sm text-muted-foreground">
-                    Localización
-                  </h4>
-                  <p className="text-foreground hover:text-primary transition-colors font-medium">
-                    A Coruña, Galicia
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="pt-8 border-t border-border/30">
-              <h4 className="font-semibold mb-4">Visítame en redes</h4>
-              <div className="flex space-x-4">
-                <a
-                  href="https://www.linkedin.com/in/dani-sanchez-dev/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors duration-300"
-                  title="LinkedIn"
-                >
-                  <Linkedin size={20} />
-                </a>
-                <a
-                  href="https://github.com/DaniSanchezDev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-3 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-colors duration-300"
-                  title="GitHub"
-                >
-                  <Github size={20} />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          <div className="rounded-2xl border border-border/70 bg-background/40 backdrop-blur-sm p-4 sm:p-8 shadow-sm transition-all duration-300 hover:border-primary/30 hover:bg-background/60 hover:shadow-lg">
-            <h3 className="text-2xl font-semibold mb-6">Envíame un mensaje</h3>
-            <form ref={formRef} onSubmit={handleSubmit} className="space-y-5">
-              <input
-                type="text"
-                name="website"
-                tabIndex={-1}
-                autoComplete="off"
-                aria-hidden="true"
-                className="sr-only"
-              />
-              <div>
-                <label
-                  htmlFor="user_name"
-                  className="block text-sm font-medium mb-2 text-foreground"
-                >
-                  Nombre
-                </label>
-                <input
-                  type="text"
-                  id="user_name"
-                  name="user_name"
-                  required
-                  maxLength={100}
-                  autoComplete="name"
-                  className="w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 text-foreground placeholder:text-muted-foreground transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent hover:border-border/80"
-                  placeholder="Tu nombre"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="user_email"
-                  className="block text-sm font-medium mb-2 text-foreground"
-                >
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="user_email"
-                  name="user_email"
-                  required
-                  maxLength={254}
-                  autoComplete="email"
-                  className="w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 text-foreground placeholder:text-muted-foreground transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent hover:border-border/80"
-                  placeholder="tu.email@ejemplo.com"
-                />
-              </div>
-              <div>
-                <label
-                  htmlFor="message"
-                  className="block text-sm font-medium mb-2 text-foreground"
-                >
-                  Mensaje
-                </label>
-                <textarea
-                  id="message"
-                  name="message"
-                  required
-                  maxLength={2000}
-                  className="w-full px-4 py-3 rounded-lg border border-border/50 bg-background/50 text-foreground placeholder:text-muted-foreground transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent hover:border-border/80 resize-none"
-                  placeholder="Cuéntame sobre tu proyecto o idea..."
-                  rows="4"
-                />
-              </div>
-              <button
-                type="submit"
-                className="button w-full flex items-center justify-center gap-2 mt-6"
-                disabled={isSubmitting}
+          <div className="mt-10 flex gap-3">
+            {socials.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="control text-sm"
               >
-                {isSubmitting ? "Enviando..." : "Enviar"} <Send size={16} />
-              </button>
-            </form>
+                <Icon aria-hidden="true" size={16} /> {label.toLowerCase()}
+              </a>
+            ))}
           </div>
         </div>
+
+        <form ref={formRef} onSubmit={handleSubmit} className="space-y-6 lg:pt-[4.5rem]">
+          <input
+            type="text"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="sr-only"
+          />
+          <div>
+            <label htmlFor="user_name" className="mb-2 block text-sm text-muted">
+              nombre
+            </label>
+            <input
+              type="text"
+              id="user_name"
+              name="user_name"
+              required
+              maxLength={100}
+              autoComplete="name"
+              className={fieldClass}
+              placeholder="Tu nombre"
+            />
+          </div>
+          <div>
+            <label htmlFor="user_email" className="mb-2 block text-sm text-muted">
+              email
+            </label>
+            <input
+              type="email"
+              id="user_email"
+              name="user_email"
+              required
+              maxLength={254}
+              autoComplete="email"
+              className={fieldClass}
+              placeholder="tu.email@ejemplo.com"
+            />
+          </div>
+          <div>
+            <label htmlFor="message" className="mb-2 block text-sm text-muted">
+              mensaje
+            </label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              maxLength={2000}
+              rows={5}
+              className={`${fieldClass} resize-none`}
+              placeholder="Cuéntame sobre tu proyecto o idea..."
+            />
+          </div>
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="control control-signal w-full justify-center"
+          >
+            <span aria-hidden="true">&gt;</span>
+            {isSubmitting ? "enviando" : "enviar mensaje"}
+            {isSubmitting && (
+              <span aria-hidden="true" className="inline-block h-[0.9em] w-[0.5em] animate-caret bg-current" />
+            )}
+          </button>
+        </form>
       </div>
     </section>
   );
