@@ -58,8 +58,8 @@ const projects = [
   },
 ];
 
-const ProjectLinks = ({ project }) => (
-  <div className="flex flex-wrap gap-3">
+const ProjectLinks = ({ project, centered }) => (
+  <div className={cn("flex flex-wrap gap-3", centered && "justify-center")}>
     <a
       href={project.url}
       target="_blank"
@@ -157,7 +157,7 @@ const Projects = () => {
                   </button>
 
                   {/* Móvil y tablet: cada proyecto completo, en orden. */}
-                  <article className="lg:hidden">
+                  <article className="mx-auto max-w-[34rem] text-center lg:hidden">
                     <p className="text-sm text-muted tabular-nums">
                       #{String(index + 1).padStart(2, "0")}
                       {project.credit && ` · ${project.credit}`}
@@ -165,13 +165,13 @@ const Projects = () => {
                     <h3 className="mt-1 text-[2.0625rem] lowercase leading-tight">
                       {project.name}
                     </h3>
-                    <ProjectImage project={project} className="mt-5 max-w-[18rem] sm:max-w-[20rem]" />
+                    <ProjectImage project={project} className="mx-auto mt-5 max-w-[30rem]" />
                     <p className="mt-5 text-sm text-muted">
                       {project.tags.join(" · ").toLowerCase()}
                     </p>
-                    <p className="mt-3 max-w-[65ch]">{project.description}</p>
+                    <p className="mx-auto mt-3 max-w-[52ch]">{project.description}</p>
                     <div className="mt-5">
-                      <ProjectLinks project={project} />
+                      <ProjectLinks project={project} centered />
                     </div>
                   </article>
                 </li>
@@ -205,7 +205,7 @@ const Projects = () => {
           href="https://github.com/DaniSanchezDev"
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-16 inline-flex items-center gap-3 text-muted transition-colors hover:text-ink"
+          className="mx-auto mt-16 flex w-fit items-center gap-3 text-muted transition-colors hover:text-ink lg:mx-0"
         >
           <span aria-hidden="true" className="text-signal">&gt;</span>
           más en github.com/DaniSanchezDev
